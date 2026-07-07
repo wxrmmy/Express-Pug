@@ -1,0 +1,35 @@
+extends layout
+
+block content
+  h1 All Books
+  .search-bar
+    form(method="GET" action="/books")
+      input(type="text" name="search" value=search placeholder="Search by title or author..." required)
+      button(type="submit") Search
+  if !search
+    a.btn.btn-primary(href="/books/new") + Add New Book
+  
+  .books-grid
+    each book in books
+      .book-card
+        .book-header
+          h3
+            a(href=`/books/${book.id}`)= book.title
+          span.status(class=`status-${book.available ? 'available' : 'checked-out'}`)= book.available ? 'Available' : 'Checked Out'
+        p.author by #{book.author}
+        p.isbn ISBN: #{book.isbn}
+        .book-actions
+          a.btn.btn-sm.btn-secondary(href=`/books/${book.id}`) View
+          if book.available
+            form(method="POST" action=`/books/${book.id}/checkout` style="display:inline")
+              button.btn.btn-sm.btn-warning(type="submit") Checkout
+          else
+            form(method="POST" action=`/books/${book.id}/checkin` style="display:inline")
+              button.btn.btn-sm.btn-success(type="submit") Check In
+          a.btn.btn-sm.btn-info(href=`/books/${book.id}/edit`) Edit
+          form(method="POST" action=`/books/${book.id}/delete` style="display:inline")
+            button.btn.btn-sm.btn-danger(type="submit" onclick="return confirm('Delete this book?')") Delete
+  if books.length === 0
+    .no-books
+      p No books found.
+      a.btn.btn-primary(href="/books/new") Add Your First Book

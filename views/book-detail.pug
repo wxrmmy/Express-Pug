@@ -1,0 +1,20 @@
+extends layout
+
+block content
+  .book-detail
+    .book-header
+      h1= book.title
+      p.author by #{book.author}
+      p.isbn ISBN: #{book.isbn}
+      span.status(class=`status-${book.available ? 'available' : 'checked-out'}`)= book.available ? 'Available' : 'Checked Out'
+    
+    if book.available
+      form(method="POST" action=`/books/${book.id}/checkout`)
+        button.btn.btn-warning(type="submit") Checkout Book
+    else
+      form(method="POST" action=`/books/${book.id}/checkin`)
+        button.btn.btn-success(type="submit") Check In Book
+    
+    .actions
+      a.btn.btn-secondary(href=`/books/${book.id}/edit`) Edit
+      a.btn.btn-info(href="/books") Back to Books

@@ -1,0 +1,21 @@
+extends layout
+
+block content
+  h1= book.id ? `Edit "${book.title}"` : 'Add New Book'
+  
+  form(method=method action=action class="book-form")
+    .form-group
+      label(for="title") Title
+      input#title(type="text" name="title" value=book.title || '' required)
+    
+    .form-group
+      label(for="author") Author
+      input#author(type="text" name="author" value=book.author || '' required)
+    
+    .form-group
+      label(for="isbn") ISBN
+      input#isbn(type="text" name="isbn" value=book.isbn || '' required)
+    
+    .form-actions
+      button.btn.btn-primary(type="submit") #{book.id ? 'Update Book' : 'Add Book'}
+      a.btn.btn-secondary(href="/books") Cancel

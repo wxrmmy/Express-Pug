@@ -1,0 +1,50 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(45deg, #a82a2a, #ffe9f1);
+  padding: 20px;
+  color: #333;
+}
+
+.navbar {
+  background: white;
+  padding: 20px;
+  margin-bottom: 30px;
+}
+
+h1 {
+  color: rgb(0, 0, 0);
+  margin-bottom: 30px;
+}
+
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.book-card {
+  background: white;
+  padding: 20px;
+}
+
+.btn {
+  background: #feb9da;
+  color: rgb(0, 0, 0);
+  padding: 10px 20px;
+  border: none;
+  text-decoration: none;
+  display: inline-block;
+  cursor: pointer;
+  margin: 5px;
+}
+
+input[type="text"] {
+  padding: 10px;
+  font-size: 16px;
+  margin: 5px;
+}
